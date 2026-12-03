@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174b35">
+<title>Safari Mufrodat | Petualangan Bahasa Arab</title>
+<style>
+:root{--forest:#174b35;--leaf:#2f7650;--lime:#d8ed9c;--cream:#fff9e9;--gold:#f2bd55;--ink:#20352a;--muted:#68796d;--card:#fffef8}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:#f3f5e9}
+button,input{font:inherit}button{cursor:pointer;border:0}
+.hero{min-height:100vh;padding:24px;background:linear-gradient(145deg,#123e2d 0%,#286b48 58%,#8caf5c 100%);color:white;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;background:#ffffff0c}.hero:before{width:500px;height:500px;right:-120px;top:-180px}.hero:after{width:380px;height:380px;left:-120px;bottom:-190px}
+.panel{position:relative;z-index:1;width:min(720px,100%);background:#fffdf0;color:var(--ink);border-radius:30px;padding:clamp(24px,5vw,48px);box-shadow:0 24px 70px #0a241c66;text-align:center}
+.logo{font-size:64px;line-height:1.1}.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:900;color:var(--leaf)}
+h1{font-size:clamp(32px,6vw,54px);margin:10px 0;color:var(--forest);line-height:1.05}h2{color:var(--forest);margin:0 0 12px}p{line-height:1.6;color:var(--muted)}
+.field{display:block;text-align:left;font-weight:800;margin:22px 0 8px}.name-input{width:100%;padding:16px;border:2px solid #dbe5d2;border-radius:14px;background:white;font-size:17px;outline:none}.name-input:focus{border-color:var(--leaf)}
+.primary{background:var(--gold);color:#3b2c0d;font-weight:900;padding:15px 24px;border-radius:999px;box-shadow:0 5px 0 #d39a37;transition:.15s}.primary:hover{transform:translateY(-2px)}.primary:active{transform:translateY(2px);box-shadow:none}.primary:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;margin-top:18px}
+#app{display:none;min-height:100vh}.topbar{background:var(--forest);color:white;padding:14px clamp(16px,4vw,48px);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:1000;letter-spacing:.5px}.user-pill{background:#ffffff20;padding:9px 14px;border-radius:999px;font-size:13px}
+.layout{max-width:1200px;margin:auto;padding:28px 20px 60px}.welcome{background:linear-gradient(110deg,#e5f0cb,#fff8e3);border-radius:24px;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:20px}.welcome h2{font-size:clamp(23px,4vw,34px);margin:0}.welcome p{margin:6px 0 0}.welcome-animal{font-size:72px}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:32px 0 14px}.section-title p{margin:0;font-size:13px}
+.zones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.zone{background:var(--card);border:1px solid #e3e9d9;border-radius:22px;padding:20px;text-align:left;box-shadow:0 8px 24px #23452b0d;transition:.2s}.zone:hover{transform:translateY(-4px);box-shadow:0 12px 28px #23452b18}.zone .emoji{font-size:42px}.zone h3{margin:10px 0 4px;color:var(--forest)}.zone p{font-size:13px;margin:0 0 14px}.zone button{background:#e6f0d9;color:var(--forest);font-weight:900;padding:10px 14px;border-radius:12px}
+.utility-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.utility{background:white;border-radius:17px;padding:16px;text-align:center;border:1px solid #e6eadf}.utility b{display:block;margin-top:7px;color:var(--forest)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}.word-card{background:white;border:1px solid #e5eadf;border-radius:20px;padding:18px;text-align:center}.animal-art{font-size:66px;background:#f1f6e8;border-radius:16px;padding:12px}.arabic{font-size:29px;font-weight:900;color:var(--forest);margin:12px 0 2px;direction:rtl}.latin{font-size:13px;color:#7c8a7d}.meaning{font-weight:800;margin:5px 0 12px}.sound-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}.sound{padding:9px 12px;border-radius:999px;background:#e8f1dc;color:var(--forest);font-size:12px;font-weight:900}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.toolbar button{padding:10px 14px;border-radius:999px;background:#e6eddf;color:var(--forest);font-weight:800}.toolbar button.active{background:var(--forest);color:white}
+.quiz-box,.result-box{background:white;border:1px solid #e4e9de;border-radius:24px;padding:clamp(20px,4vw,34px);max-width:760px;margin:20px auto;text-align:center}.progress{height:9px;background:#e9eee4;border-radius:99px;overflow:hidden;margin:15px 0 24px}.progress span{height:100%;display:block;background:#78a84e;width:0;transition:.25s}.question-emoji{font-size:72px}.question{font-size:22px;font-weight:900;color:var(--forest);margin:10px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.answer{background:#f2f6ec;padding:15px;border:2px solid transparent;border-radius:14px;font-weight:800;color:var(--ink)}.answer:hover{border-color:#83a95e}.answer.correct{background:#e1f3df;border-color:#4c9a56}.answer.wrong{background:#ffebdf;border-color:#d77955}
+.hidden{display:none!important}.back{background:transparent;color:var(--leaf);font-weight:900;padding:8px 0}.footer{text-align:center;color:#849083;font-size:12px;margin-top:40px}
+@media(max-width:560px){.answers{grid-template-columns:1fr}.welcome-animal{font-size:52px}.topbar{align-items:flex-start}}
+</style>
+</head>
+<body>
+<section class="hero" id="reservation">
+  <div class="panel">
+    <div class="logo">🦁🌿</div>
+    <div class="eyebrow">Safari Arabic Adventure</div>
+    <h1>Safari Mufrodat</h1>
+    <p>Petualangan seru mengenal kosakata Bahasa Arab di taman safari. Kenali hewan, makanan, kendaraan, dan tempat-tempat di safari. Kumpulkan poin di setiap tantangan!</p>
+    <label class="field" for="visitorName">Nama petualang</label>
+    <input class="name-input" id="visitorName" maxlength="24" placeholder="Masukkan nama kamu..." autocomplete="name">
+    <button class="primary" style="width:100%;margin-top:16px" id="startBtn">🎟️ Reservasi & Mulai Petualangan</button>
+    <div class="hint">Tiket masuk gratis · Belajar sambil bermain · Level pemula</div>
+  </div>
+</section>
+<div id="app">
+  <header class="topbar"><div class="brand">🦁 SAFARI MUFRODAT</div><div class="user-pill">Petualang: <b id="userName"></b> · ⭐ <b id="totalScore">0</b> poin</div></header>
+  <main class="layout">
+    <section class="welcome"><div><div class="eyebrow">Selamat datang di taman safari</div><h2 id="welcomeTitle">Ayo mulai menjelajah!</h2><p>Jelajahi zona, dengarkan pelafalan, lalu uji kemampuanmu di kuis.</p></div><div class="welcome-animal">🦒</div></section>
+    <div class="section-title"><div><h2>🗺️ Peta petualangan</h2><p>Pilih zona yang ingin kamu kunjungi.</p></div></div>
+    <section class="zones">
+      <article class="zone"><div class="emoji">🦁🐯🐊</div><h3>Zona Hewan Buas</h3><p>Singa, harimau, buaya, beruang, dan hewan liar lainnya.</p><button onclick="openZone('wild')">Jelajahi zona →</button></article>
+      <article class="zone"><div class="emoji">🐘🦒🦓</div><h3>Zona Herbivora</h3><p>Gajah, jerapah, zebra, unta, dan teman-temannya.</p><button onclick="openZone('herb')">Jelajahi zona →</button></article>
+      <article class="zone"><div class="emoji">🐒🐼🐰</div><h3>Zona Hewan Lucu</h3><p>Monyet, panda, kelinci, koala, dan hewan menggemaskan.</p><button onclick="openZone('cute')">Jelajahi zona →</button></article>
+      <article class="zone"><div class="emoji">🦜🦅🦉</div><h3>Zona Burung</h3><p>Burung beo, elang, burung hantu, merak, dan lainnya.</p><button onclick="openZone('birds')">Jelajahi zona →</button></article>
+      <article class="zone"><div class="emoji">🐍🦎🐢</div><h3>Zona Reptil</h3><p>Ular, kadal, kura-kura, dan reptil lainnya.</p><button onclick="openZone('reptile')">Jelajahi zona →</button></article>
+      <article class="zone"><div class="emoji">🥕🍌🥬</div><h3>Zona Makanan</h3><p>Kenali makanan hewan dan kosakata yang berkaitan.</p><button onclick="openZone('food')">Jelajahi zona →</button></article>
+    </section>
+    <div class="section-title"><div><h2>🎟️ Fasilitas taman safari</h2><p>Kosakata benda dan fasilitas yang kamu temui saat berkunjung.</p></div></div>
+    <section class="utility-grid">
+      <div class="utility">🎫<b>Tiket</b><span class="arabic">تَذْكِرَةٌ</span><small>tadzkirah</small></div>
+      <div class="utility">🚗<b>Mobil</b><span class="arabic">سَيَّارَةٌ</span><small>sayyaarah</small></div>
+      <div class="utility">🚌<b>Bus</b><span class="arabic">حَافِلَةٌ</span><small>haafilah</small></div>
+      <div class="utility">🚪<b>Gerbang</b><span class="arabic">بَوَّابَةٌ</span><small>bawwaabah</small></div>
+      <div class="utility">🗺️<b>Peta</b><span class="arabic">خَرِيطَةٌ</span><small>khariithah</small></div>
+      <div class="utility">🍽️<b>Restoran</b><span class="arabic">مَطْعَمٌ</span><small>math'am</small></div>
+    </section>
+    <section id="learning" class="hidden">
+      <div class="section-title"><div><button class="back" onclick="showHome()">← Kembali ke peta</button><h2 id="zoneTitle">Zona</h2><p id="zoneDesc"></p></div></div>
+      <div class="toolbar" id="filters"></div><div class="card-grid" id="wordCards"></div>
+    </section>
+    <section id="quizSection">
+      <div class="section-title"><div><h2>🏆 Tantangan kuis safari</h2><p>Jawab pertanyaan mufrodat dan kumpulkan skor terbaikmu.</p></div></div>
+      <div class="quiz-box" id="quizIntro"><div class="question-emoji">🎯</div><h2>Siap menguji kemampuan?</h2><p>10 pertanyaan pilihan ganda dari berbagai zona safari.</p><button class="primary" onclick="startQuiz()">Mulai Kuis →</button></div>
+      <div class="quiz-box hidden" id="quizPlay"><div style="display:flex;justify-content:space-between;font-weight:900"><span id="qCount">Soal 1/10</span><span>⭐ <span id="qScore">0</span></span></div><div class="progress"><span id="progressBar"></span></div><div class="question-emoji" id="qEmoji">🦁</div><div class="question" id="qText"></div><div class="answers" id="answers"></div><p id="feedback" aria-live="polite"></p><button class="primary hidden" id="nextBtn" onclick="nextQuestion()">Lanjut →</button></div>
+      <div class="result-box hidden" id="quizResult"><div class="question-emoji" id="resultEmoji">🏆</div><h2 id="resultTitle">Petualangan selesai!</h2><p id="resultText"></p><h1 id="finalScore">0/100</h1><p id="resultAdvice"></p><button class="primary" onclick="startQuiz()">Ulangi Kuis</button> <button class="primary" onclick="showHome()">Kembali ke Peta</button></div>
+    </section>
+    <div class="footer">Safari Mufrodat · Media pembelajaran Bahasa Arab · Semangat belajar!</div>
+  </main>
+</div>
+<script>
+const words = [
+{zone:'wild',emoji:'🦁',ar:'أَسَدٌ',latin:'asadun',id:'Singa',sound:'roar'},
+{zone:'wild',emoji:'🐯',ar:'نَمِرٌ',latin:'namirun',id:'Harimau',sound:'roar'},
+{zone:'wild',emoji:'🐊',ar:'تِمْسَاحٌ',latin:'timsaahun',id:'Buaya',sound:'hiss'},
+{zone:'wild',emoji:'🐻',ar:'دُبٌّ',latin:'dubbun',id:'Beruang',sound:'roar'},
+{zone:'wild',emoji:'🐺',ar:'ذِئْبٌ',latin:'dzi’bun',id:'Serigala',sound:'howl'},
+{zone:'wild',emoji:'🦊',ar:'ثَعْلَبٌ',latin:'tsa’labun',id:'Rubah',sound:'yip'},
+{zone:'herb',emoji:'🐘',ar:'فِيلٌ',latin:'fiilun',id:'Gajah',sound:'trumpet'},
+{zone:'herb',emoji:'🦒',ar:'زَرَافَةٌ',latin:'zaraafah',id:'Jerapah',sound:'call'},
+{zone:'herb',emoji:'🦓',ar:'حِمَارٌ وَحْشِيٌّ',latin:'himaarun wahsyiyyun',id:'Zebra',sound:'call'},
+{zone:'herb',emoji:'🐫',ar:'جَمَلٌ',latin:'jamalun',id:'Unta',sound:'call'},
+{zone:'herb',emoji:'🦛',ar:'فَرَسُ النَّهْرِ',latin:'farasun-nahri',id:'Kuda nil',sound:'grunt'},
+{zone:'herb',emoji:'🦏',ar:'وَحِيدُ الْقَرْنِ',latin:'wahiidul-qarn',id:'Badak',sound:'grunt'},
+{zone:'cute',emoji:'🐒',ar:'قِرْدٌ',latin:'qirdun',id:'Monyet',sound:'call'},
+{zone:'cute',emoji:'🐼',ar:'بَانْدَا',latin:'baandaa',id:'Panda',sound:'call'},
+{zone:'cute',emoji:'🐰',ar:'أَرْنَبٌ',latin:'arnabun',id:'Kelinci',sound:'call'},
+{zone:'cute',emoji:'🐨',ar:'كُوالَا',latin:'kuwaalaa',id:'Koala',sound:'call'},
+{zone:'cute',emoji:'🦌',ar:'غَزَالٌ',latin:'ghazaalun',id:'Rusa',sound:'call'},
+{zone:'cute',emoji:'🐿️',ar:'سِنْجَابٌ',latin:'sinjaabun',id:'Tupai',sound:'call'},
+{zone:'birds',emoji:'🦜',ar:'بَبَّغَاءُ',latin:'babbaghaa’u',id:'Burung beo',sound:'bird'},
+{zone:'birds',emoji:'🦅',ar:'نَسْرٌ',latin:'nasrun',id:'Elang',sound:'bird'},
+{zone:'birds',emoji:'🦉',ar:'بُومَةٌ',latin:'buumah',id:'Burung hantu',sound:'bird'},
+{zone:'birds',emoji:'🦚',ar:'طَاوُوسٌ',latin:'thaawuusun',id:'Merak',sound:'bird'},
+{zone:'birds',emoji:'🦩',ar:'نَحَامَةٌ',latin:'nahaamah',id:'Flamingo',sound:'bird'},
+{zone:'birds',emoji:'🦆',ar:'بَطَّةٌ',latin:'baththah',id:'Bebek',sound:'bird'},
+{zone:'reptile',emoji:'🐍',ar:'ثُعْبَانٌ',latin:'tsu’baanun',id:'Ular',sound:'hiss'},
+{zone:'reptile',emoji:'🦎',ar:'سَحْلِيَّةٌ',latin:'sahliyyah',id:'Kadal',sound:'hiss'},
+{zone:'reptile',emoji:'🐢',ar:'سُلَحْفَاةٌ',latin:'sulahfaah',id:'Kura-kura',sound:'call'},
+{zone:'reptile',emoji:'🦖',ar:'دِينُوصَوْرٌ',latin:'diinuushaur',id:'Dinosaurus',sound:'roar'},
+{zone:'food',emoji:'🥕',ar:'جَزَرٌ',latin:'jazarun',id:'Wortel',sound:'none'},
+{zone:'food',emoji:'🍌',ar:'مَوْزٌ',latin:'mauzun',id:'Pisang',sound:'none'},
+{zone:'food',emoji:'🌿',ar:'عُشْبٌ',latin:'‘usybun',id:'Rumput',sound:'none'},
+{zone:'food',emoji:'🥬',ar:'خَسٌّ',latin:'khassun',id:'Selada',sound:'none'},
+{zone:'food',emoji:'🐟',ar:'سَمَكٌ',latin:'samakun',id:'Ikan',sound:'none'},
+{zone:'food',emoji:'🍎',ar:'تُفَّاحٌ',latin:'tuffaahun',id:'Apel',sound:'none'}
+];
+const zoneInfo={wild:['Zona Hewan Buas','Kenali hewan liar dan predator.'],herb:['Zona Herbivora','Kenali hewan besar pemakan tumbuhan.'],cute:['Zona Hewan Lucu','Temui hewan-hewan yang menggemaskan.'],birds:['Zona Burung','Kenali burung yang hidup di berbagai habitat.'],reptile:['Zona Reptil','Amati hewan melata dan reptil.'],food:['Zona Makanan','Pelajari makanan yang biasa diberikan kepada hewan.']};
+let name='',score=0,currentZone='wild',quiz=[],qIndex=0,qScore=0,answered=false;
+const $=id=>document.getElementById(id);
+$('startBtn').addEventListener('click',()=>{const n=$('visitorName').value.trim();if(!n){$('visitorName').focus();return}name=n;$('userName').textContent=name;$('welcomeTitle').textContent='Ahlan wa sahlan, '+name+'!';$('reservation').style.display='none';$('app').style.display='block'});
+$('visitorName').addEventListener('keydown',e=>{if(e.key==='Enter')$('startBtn').click()});
+function speak(text,lang='ar'){if(!('speechSynthesis'in window)){alert('Fitur suara tidak didukung browser ini.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='ar'?'ar-SA':'id-ID';u.rate=.82;speechSynthesis.speak(u)}
+function animalSound(kind){if(kind==='none'){speak('ممتاز','ar');return}const ctx=new (window.AudioContext||window.webkitAudioContext)();const now=ctx.currentTime;const osc=ctx.createOscillator(),gain=ctx.createGain();osc.connect(gain);gain.connect(ctx.destination);let f=kind==='bird'?1000:kind==='hiss'?180:kind==='howl'?260:kind==='trumpet'?430:kind==='roar'?100:kind==='grunt'?80:400;osc.type=kind==='hiss'?'sawtooth':'triangle';osc.frequency.setValueAtTime(f,now);osc.frequency.exponentialRampToValueAtTime(Math.max(45,f*.55),now+.45);gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.16,now+.06);gain.gain.exponentialRampToValueAtTime(.001,now+.55);osc.start(now);osc.stop(now+.56);setTimeout(()=>ctx.close(),700)}
+function openZone(zone){currentZone=zone;$('learning').classList.remove('hidden');$('quizSection').classList.add('hidden');$('zoneTitle').textContent=zoneInfo[zone][0];$('zoneDesc').textContent=zoneInfo[zone][1];$('filters').innerHTML='<button class="active" onclick="renderWords()">Semua mufrodat</button><button onclick="speakZone()">🔊 Dengarkan nama zona</button>';renderWords();$('learning').scrollIntoView({behavior:'smooth'})}
+function speakZone(){speak(zoneInfo[currentZone][0],'id')}
+function renderWords(){const list=words.filter(w=>w.zone===currentZone);$('wordCards').innerHTML=list.map(w=>`<article class="word-card"><div class="animal-art">${w.emoji}</div><div class="arabic">${w.ar}</div><div class="latin">${w.latin}</div><div class="meaning">${w.id}</div><div class="sound-row"><button class="sound" onclick="speak('${w.ar}')">🔊 Pelafalan Arab</button><button class="sound" onclick="animalSound('${w.sound}')">♫ Suara</button></div></article>`).join('')}
+function showHome(){$('learning').classList.add('hidden');$('quizSection').classList.remove('hidden');$('quizIntro').classList.remove('hidden');$('quizPlay').classList.add('hidden');$('quizResult').classList.add('hidden');window.scrollTo({top:0,behavior:'smooth'})}
+function startQuiz(){quiz=[...words].sort(()=>Math.random()-.5).slice(0,10);qIndex=0;qScore=0;answered=false;$('quizIntro').classList.add('hidden');$('quizResult').classList.add('hidden');$('quizPlay').classList.remove('hidden');showQuestion();$('quizSection').scrollIntoView({behavior:'smooth'})}
+function showQuestion(){answered=false;const w=quiz[qIndex];$('qCount').textContent=`Soal ${qIndex+1}/10`;$('qScore').textContent=qScore;$('progressBar').style.width=(qIndex*10)+'%';$('qEmoji').textContent=w.emoji;$('qText').textContent=`Apa arti mufrodat "${w.ar}"?`;$('feedback').textContent='Pilih jawaban yang tepat.';$('nextBtn').classList.add('hidden');const opts=[w,...words.filter(x=>x.id!==w.id).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);$('answers').innerHTML=opts.map(o=>`<button class="answer" onclick="chooseAnswer(this,'${o.id.replace(/'/g,"\\'")}','${w.id.replace(/'/g,"\\'")}')">${o.emoji} ${o.id}</button>`).join('')}
+function chooseAnswer(btn,chosen,correct){if(answered)return;answered=true;document.querySelectorAll('.answer').forEach(b=>{b.disabled=true;if(b.textContent.includes(correct))b.classList.add('correct')});if(chosen===correct){qScore+=10;btn.classList.add('correct');$('feedback').textContent='Benar! ممتاز (mumtaaz)! +10 poin.'}else{btn.classList.add('wrong');$('feedback').textContent='Belum tepat. Jawaban yang benar: '+correct+'.'}$('qScore').textContent=qScore;$('nextBtn').classList.remove('hidden');$('nextBtn').textContent=qIndex===9?'Lihat Hasil →':'Soal Berikutnya →'}
+function nextQuestion(){qIndex++;if(qIndex<10){showQuestion()}else{finishQuiz()}}
+function finishQuiz(){score+=qScore;$('totalScore').textContent=score;$('quizPlay').classList.add('hidden');$('quizResult').classList.remove('hidden');$('progressBar').style.width='100%';$('finalScore').textContent=qScore+'/100';let title=qScore===100?'Luar biasa!':qScore>=70?'Hebat, petualang!':qScore>=50?'Terus berlatih!':'Ayo belajar lagi!';$('resultTitle').textContent=title;$('resultEmoji').textContent=qScore>=70?'🏆':'🌱';$('resultText').textContent=`${name}, kamu berhasil menyelesaikan 10 pertanyaan.`;$('resultAdvice').textContent=qScore>=70?'Kamu sudah menguasai banyak mufrodat. Terus jelajahi zona lainnya!':'Pelajari kembali kartu mufrodat di setiap zona, lalu coba kuis sekali lagi.'}
+</script>
+</body>
+</html>
