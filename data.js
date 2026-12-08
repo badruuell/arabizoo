@@ -1,181 +1,1286 @@
 const ZONES = [
-{id:"predator",title:"Safari Predator",subtitle:"حَيَوَانَاتٌ مُفْتَرِسَةٌ",desc:"Kenali hewan-hewan pemangsa yang kuat dan menakjubkan.",icon:"🦁",color:"sunset",items:[
-["🦁","اَسَدٌ","asadun","Singa","Daging","لَحْمٌ"],["🐯","نَمِرٌ","namirun","Harimau","Daging","لَحْمٌ"],["🐊","تِمْسَاحٌ","timsaahun","Buaya","Daging dan ikan","لَحْمٌ وَسَمَكٌ"],["🐺","ذِئْبٌ","dzi'bun","Serigala","Daging","لَحْمٌ"],["🐆","فَهْدٌ","fahdun","Cheetah","Daging","لَحْمٌ"],["🐻","دُبٌّ","dubbun","Beruang","Buah dan ikan","فَاكِهَةٌ وَسَمَكٌ"],["🦊","ثَعْلَبٌ","tsa'labun","Rubah","Tikus dan buah","فَأْرٌ وَفَاكِهَةٌ"],["🐍","أَفْعَى","af'aa","Ular berbisa","Tikus","فَأْرٌ"],["🦅","نَسْرٌ","nasrun","Burung nasar","Daging","لَحْمٌ"],
-["🐆","نَمِرٌ أَمْرِيكِيٌّ","namirun amriikiyyun","Jaguar","Daging","لَحْمٌ"],
-["🐅","نَمِرٌ مُخَطَّطٌ","namirun mukhaththathun","Macan tutul","Daging","لَحْمٌ"],
-["🦁","لَبْؤَةٌ","lab' atun","Singa betina","Daging","لَحْمٌ"],
-["🐗","خِنْزِيرٌ بَرِّيٌّ","khinziirun barriyyun","Babi hutan","Akar dan buah","جُذُورٌ وَفَاكِهَةٌ"],
-["🦡","غُرَيْرٌ","ghurayrun","Luak","Serangga dan hewan kecil","حَشَرَاتٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"],
-["🦅","صَقْرٌ","shaqrun","Elang falcon","Daging kecil","لَحْمٌ"],
-["🐾","ضَبُعٌ","dhab'un","Hyena","Daging","لَحْمٌ"],
-["🐈‍⬛","وَشَقٌ","wasyqun","Lynx","Daging","لَحْمٌ"],
-["🦁","أَسَدٌ أَفْرِيقِيٌّ","asadun afriiqiyyun","Singa Afrika","Daging","لَحْمٌ"],
-["🦁","أَسَدٌ أَبْيَضُ","asadun abyadhu","Singa putih","Daging","لَحْمٌ"],
-["🐅","نَمِرٌ سُومَطْرِيٌّ","namirun suumathriyyun","Harimau Sumatra","Daging","لَحْمٌ"],
-["🐅","نَمِرٌ بَنْغَالِيٌّ","namirun banghaaliyyun","Harimau Benggala","Daging","لَحْمٌ"],
-["🐅","نَمِرٌ أَبْيَضُ","namirun abyadhu","Harimau putih","Daging","لَحْمٌ"],
-["🐆","نَمِرٌ جَاوِيٌّ","namirun jaawiyyun","Macan tutul Jawa","Daging","لَحْمٌ"],
-["🐆","نَمِرٌ سَحَابِيٌّ","namirun sahaabiyyun","Macan dahan","Hewan kecil","حَيَوَانَاتٌ صَغِيرَةٌ"],
-["🐆","فَهْدٌ","fahdun","Citah (cheetah)","Daging","لَحْمٌ"],
-["🐆","يَغْوَرٌ","yaghwur","Jaguar","Daging","لَحْمٌ"],
-["🐈","كُوجَرٌ","kuujarun","Puma","Daging","لَحْمٌ"],
-["🐻","دُبٌّ مَالَايَوِيٌّ","dubbun maalayawiyyun","Beruang madu","Madu dan serangga","عَسَلٌ وَحَشَرَاتٌ"],
-["🐻","دُبٌّ بُنِّيٌّ","dubbun bunniyyun","Beruang cokelat","Ikan dan buah","سَمَكٌ وَفَاكِهَةٌ"],
-["🐕","ضَبُعٌ","dhab'un","Hyena","Daging","لَحْمٌ"],
-["🐕","كَلْبٌ بَرِّيٌّ أَفْرِيقِيٌّ","kalbun barriyyun afriiqiyyun","Anjing liar Afrika","Daging","لَحْمٌ"],
-["🐊","تِمْسَاحٌ مِلْحِيٌّ","timsaahun milhiyyun","Buaya muara","Ikan dan daging","سَمَكٌ وَلَحْمٌ"],
-["🐊","تِمْسَاحٌ سِنْجَارِيٌّ","timsaahun sinjaariyyun","Buaya senyulong","Ikan","سَمَكٌ"],
-["🐍","أَصَلَةٌ","ashalatun","Ular piton (sanca)","Tikus","فَأْرٌ"],
-["🐍","بُوَا","buwaa","Ular boa","Tikus","فَأْرٌ"],
-["🐍","كُوبْرَا","kuubraa","Ular kobra","Tikus","فَأْرٌ"]]},
-{id:"mammal",title:"Safari Mamalia",subtitle:"الثَّدْيِيَّاتُ",desc:"Jelajahi mamalia besar dengan bentuk dan keunikan berbeda.",icon:"🐘",color:"leaf",items:[
-["🐘","فِيلٌ","fiilun","Gajah","Rumput dan buah","عُشْبٌ وَفَاكِهَةٌ"],["🦒","زَرَافَةٌ","zaraafatun","Jerapah","Daun","أَوْرَاقٌ"],["🦓","حِمَارٌ وَحْشِيٌّ","himaarun wahsyiyyun","Zebra","Rumput","عُشْبٌ"],["🦛","فَرَسُ النَّهْرِ","farasun-nahri","Kuda nil","Rumput","عُشْبٌ"],["🦏","وَحِيدُ القَرْنِ","wahiidul qarn","Badak","Rumput dan daun","عُشْبٌ وَأَوْرَاقٌ"],["🐒","قِرْدٌ","qirdun","Monyet","Pisang dan buah","مَوْزٌ وَفَاكِهَةٌ"],["🦍","غُورِيلَّا","ghoriillaa","Gorila","Daun dan buah","أَوْرَاقٌ وَفَاكِهَةٌ"],["🦘","كَنْغَرٌ","kangharun","Kanguru","Rumput","عُشْبٌ"],["🐪","جَمَلٌ","jamalun","Unta","Rumput dan daun","عُشْبٌ وَأَوْرَاقٌ"],["🦌","غَزَالٌ","ghazaalun","Rusa","Rumput","عُشْبٌ"],
-["🦌","أَيْلٌ","aylun","Rusa besar","Rumput dan daun","عُشْبٌ وَأَوْرَاقٌ"],
-["🦬","بِيسُونٌ","biisuunun","Bison","Rumput","عُشْبٌ"],
-["🐃","جَامُوسٌ","jaamuusun","Kerbau","Rumput","عُشْبٌ"],
-["🐄","بَقَرَةٌ","baqaratun","Sapi","Rumput","عُشْبٌ"],
-["🐐","مَاعِزٌ","maa'izun","Kambing","Daun dan rumput","أَوْرَاقٌ وَعُشْبٌ"],
-["🐑","خَرُوفٌ","kh ar uufun","Domba","Rumput","عُشْبٌ"],
-["🐎","حِصَانٌ","hishaanun","Kuda","Rumput dan gandum","عُشْبٌ وَقَمْحٌ"],
-["🦙","لَامَا","laamaa","Llama","Rumput","عُشْبٌ"],
-["🦣","مَامُوثٌ","maamuutsun","Mamut","Tumbuhan","نَبَاتَاتٌ"],
-["🐁","فَأْرٌ","fa'r un","Tikus","Biji-bijian","بُذُورٌ"],
-["🐀","جُرَذٌ","juradzun","Tikus besar","Biji-bijian","بُذُورٌ"],
-["🦫","قُنْدُسٌ","qundusun","Berang-berang besar","Kulit kayu dan tumbuhan","لِحَاءٌ وَنَبَاتَاتٌ"],
-["🦨","ظَرِبَانٌ","zharibaanun","Sigung","Serangga dan buah","حَشَرَاتٌ وَفَاكِهَةٌ"],
-["🐕","كَلْبٌ","kalbun","Anjing","Makanan hewan","طَعَامُ الحَيَوَانَاتِ"],
-["🐘","فِيلٌ سُومَطْرِيٌّ","fiilun suumathriyyun","Gajah Sumatra","Rumput dan buah","عُشْبٌ وَفَاكِهَةٌ"],
-["🦏","وَحِيدُ القَرْنِ الأَبْيَضُ","wahiidul qarnil abyadhu","Badak putih","Rumput","عُشْبٌ"],
-["🐂","بَنْتَنْغٌ جَاوِيٌّ","bantang jaawiyyun","Banteng Jawa","Rumput","عُشْبٌ"],
-["🐃","أَنُوَا","anuwaa","Anoa","Rumput dan daun","عُشْبٌ وَأَوْرَاقٌ"],
-["🦌","أَيِّلٌ تِيمُورِيٌّ","ayilun tiimuuriyyun","Rusa timor","Rumput dan daun","عُشْبٌ وَأَوْرَاقٌ"],
-["🦌","فَأْرُ الأَيَائِلِ","fa'rul ayaa'ili","Kancil","Daun dan buah","أَوْرَاقٌ وَفَاكِهَةٌ"],
-["🐪","جَمَلٌ","jamalun","Unta","Rumput dan daun","عُشْبٌ وَأَوْرَاقٌ"],
-["🦙","لَامَا","laamaa","Llama","Rumput","عُشْبٌ"],
-["🦬","بِيسُونٌ أَمْرِيكِيٌّ","biisuunun amriikiyyun","Bison Amerika","Rumput","عُشْبٌ"],
-["🦌","ظَبْيٌ","zhab yun","Antelop","Rumput","عُشْبٌ"],
-["🐃","حَافِرٌ أَزْرَقُ","haafirun azraqu","Gnu (wildebeest)","Rumput","عُشْبٌ"],
-["🦘","كَنْغَرٌ","kangharun","Kanguru","Rumput","عُشْبٌ"],
-["🦘","وَلَّابِي","wallaa bii","Walabi","Rumput","عُشْبٌ"],
-["🐴","حِصَانٌ قَزَمٌ","hishaanun qazamun","Kuda poni","Rumput dan jerami","عُشْبٌ وَقَشٌّ"],
-["🦫","كَابِيبَارَا","kaabiibaaraa","Kapibara","Rumput dan tumbuhan air","عُشْبٌ وَنَبَاتَاتٌ مَائِيَّةٌ"],
-["🐾","مِيرْكَاتٌ","miirkaatun","Meerkat","Serangga","حَشَرَاتٌ"],
-["🦔","قُنْفُذٌ","qunfudzun","Landak","Serangga","حَشَرَاتٌ"],
-["🐇","أَرْنَبٌ","arnabun","Kelinci","Wortel dan sayuran","جَزَرٌ وَخُضْرَوَاتٌ"],
-["🐼","بَانْدَا عِمْلَاقٌ","baandaa imlaaqun","Giant panda","Bambu","خَيْزُرَانٌ"],
-["🐼","بَانْدَا أَحْمَرُ","baandaa ahmaru","Panda merah","Bambu dan buah","خَيْزُرَانٌ وَفَاكِهَةٌ"],
-["🐐","تَاكِينٌ","taakiinun","Takin","Rumput dan daun","عُشْبٌ وَأَوْرَاقٌ"]]},
-{id:"cute",title:"Safari Hewan Lucu",subtitle:"حَيَوَانَاتٌ أَلِيفَةٌ",desc:"Temui hewan-hewan menggemaskan yang sering kita jumpai.",icon:"🐰",color:"pink",items:[
-["🐰","أَرْنَبٌ","arnabun","Kelinci","Wortel dan sayuran","جَزَرٌ وَخُضْرَوَاتٌ"],["🐼","بَانْدَا","baandaa","Panda","Bambu","خَيْزُرَانٌ"],["🐨","كُوالَا","kuwaalaa","Koala","Daun eukaliptus","أَوْرَاقُ الكَالِبْتُوسِ"],["🐱","قِطٌّ","qittun","Kucing","Ikan","سَمَكٌ"],["🐹","هَامْسْتَرٌ","haamistarun","Hamster","Biji-bijian","بُذُورٌ"],["🦦","قُضَاعَةٌ","qudhaa'atun","Berang-berang","Ikan","سَمَكٌ"],["🦥","كَسْلَانٌ","kaslaanu","Kungkang","Daun","أَوْرَاقٌ"],["🦔","قُنْفُذٌ","qunfudzun","Landak","Serangga","حَشَرَاتٌ"],["🐿️","سِنْجَابٌ","sinjaabun","Tupai","Kacang","مُكَسَّرَاتٌ"],
-["🐶","جَرْوٌ","jarwun","Anak anjing","Makanan hewan","طَعَامُ الحَيَوَانَاتِ"],
-["🐈","هِرَّةٌ","hirratun","Anak kucing","Ikan","سَمَكٌ"],
-["🦝","رَاكُونٌ","raakunun","Rakoon","Buah dan serangga","فَاكِهَةٌ وَحَشَرَاتٌ"],
-["🦙","أَلْبَاكَا","albaakaa","Alpaka","Rumput","عُشْبٌ"],
-["🐾","قُوْطِيّ","quuthiyyun","Coati","Buah dan serangga","فَاكِهَةٌ وَحَشَرَاتٌ"],
-["🦡","غُرَيْرُ العَسَلِ","ghurayrul 'asali","Luak madu","Serangga dan madu","حَشَرَاتٌ وَعَسَلٌ"],
-["🐾","مِيرْكَاتٌ","miirkaatun","Meerkat","Serangga","حَشَرَاتٌ"],
-["🐇","أَرْنَبٌ بَرِّيٌّ","arnabun barriyyun","Kelinci liar","Rumput","عُشْبٌ"]]},
-{id:"birds",title:"Safari Burung",subtitle:"الطُّيُورُ",desc:"Dengarkan kicauan dan kenali burung dari berbagai habitat.",icon:"🦜",color:"sky",items:[
-["🦜","بَبَّغَاءُ","babbaghaa'u","Burung beo","Buah dan biji","فَاكِهَةٌ وَبُذُورٌ"],["🦚","طَاوُوسٌ","thaawuusun","Merak","Biji-bijian","بُذُورٌ"],["🦅","عُقَابٌ","uqaabun","Elang","Ikan dan daging","سَمَكٌ وَلَحْمٌ"],["🦉","بُومَةٌ","buumatun","Burung hantu","Tikus","فَأْرٌ"],["🦩","نَحَامَةٌ","nahaamatun","Flamingo","Udang kecil","رُوَيْبِدَاتٌ"],["🦆","بَطَّةٌ","battatun","Bebek","Biji-bijian","بُذُورٌ"],["🐧","بَطْرِيقٌ","bathriiqun","Penguin","Ikan","سَمَكٌ"],["🦢","بَجَعَةٌ","baja'atun","Angsa","Tumbuhan air","نَبَاتَاتٌ مَائِيَّةٌ"],["🐓","دِيكٌ","diikun","Ayam jantan","Biji-bijian","بُذُورٌ"],["🕊️","حَمَامَةٌ","hamaamatun","Merpati","Biji-bijian","بُذُورٌ"],
-["🦃","دِيكٌ رُومِيٌّ","diikun ruumiyyun","Kalkun","Biji-bijian","بُذُورٌ"],
-["🦤","طَائِرٌ مُنْقَرِضٌ","thaa'irun munqaridhun","Burung dodo","Tumbuhan","نَبَاتَاتٌ"],
-["🦢","بَجَعٌ","baja'un","Pelikan","Ikan","سَمَكٌ"],
-["🐦","عُصْفُورٌ","'ushfuurun","Burung pipit","Biji-bijian","بُذُورٌ"],
-["🐦‍⬛","غُرَابٌ","ghuraabun","Gagak","Biji-bijian dan serangga","بُذُورٌ وَحَشَرَاتٌ"],
-["🦤","كُوكَاتُو","kuukaatuu","Kakatua","Biji-bijian dan buah","بُذُورٌ وَفَاكِهَةٌ"],
-["🪿","إِوَزَّةٌ","iwazzatun","Angsa","Rumput","عُشْبٌ"],
-["🐦","طُنَانٌ","thunaanun","Burung kolibri","Nektar bunga","رَحِيقُ الأَزْهَارِ"],
-["🦃","حَجَلٌ","hajalun","Burung kuau","Biji-bijian","بُذُورٌ"],
-["🦅","نَسْرٌ جَاوِيٌّ","nasrun jaawiyyun","Elang Jawa","Daging kecil","لَحْمٌ"],
-["🦅","عُقَابٌ بَحْرِيٌّ","uqaabun bahriyyun","Elang bondol","Ikan dan hewan kecil","سَمَكٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"],
-["🦅","عُقَابٌ بَحْرِيٌّ","uqaabun bahriyyun","Elang laut","Ikan","سَمَكٌ"],
-["🦉","بُومَةٌ","buumatun","Burung hantu","Tikus","فَأْرٌ"],
-["🦜","طَائِرُ الفِرْدَوْسِ","thaa'irul firdawsi","Burung cenderawasih","Buah dan serangga","فَاكِهَةٌ وَحَشَرَاتٌ"],
-["🐦","زَرْزُورٌ بَالِيٌّ","zarzuurun baaliyyun","Jalak Bali","Buah dan serangga","فَاكِهَةٌ وَحَشَرَاتٌ"],
-["🦜","طَائِرُ القَرْنِ","thaa'irul qarni","Rangkong (enggang)","Buah","فَاكِهَةٌ"],
-["🦩","بَلِيكَانٌ","baliikaanun","Pelikan","Ikan","سَمَكٌ"],
-["🪽","لَقْلَقٌ","laqlaqun","Bangau","Ikan dan katak","سَمَكٌ وَضَفَادِعُ"],
-["🦩","نَحَامَةٌ","nahaamatun","Flamingo","Udang kecil","رُوَيْبِدَاتٌ"],
-["🦚","طَاوُوسٌ أَزْرَقُ","thaawuusun azraqu","Merak biru","Biji-bijian","بُذُورٌ"],
-["🦚","طَاوُوسٌ أَخْضَرُ","thaawuusun akhdharu","Merak hijau","Biji-bijian","بُذُورٌ"],
-["🦜","بَبَّغَاءٌ","babbaghaa'un","Nuri","Buah dan biji","فَاكِهَةٌ وَبُذُورٌ"],
-["🦜","كَاكَاتُو مَلَكِيٌّ","kaakaatuu malakiyyun","Kakatua raja","Biji-bijian dan buah","بُذُورٌ وَفَاكِهَةٌ"],
-["🦜","مَكَّاوٌ","makkaawun","Makaw (macaw)","Buah dan kacang","فَاكِهَةٌ وَمُكَسَّرَاتٌ"],
-["🦢","إِوَزٌّ أَسْوَدُ","iwazzun aswadu","Angsa hitam","Tumbuhan air","نَبَاتَاتٌ مَائِيَّةٌ"],
-["🦇","خُفَّاشُ الفَوَاكِهِ","khuffaasyul fawaakihi","Kelelawar buah (kalong)","Buah dan nektar","فَاكِهَةٌ وَرَحِيقٌ"]]},
-{id:"reptile",title:"Safari Reptil",subtitle:"الزَّوَاحِفُ",desc:"Kenali reptil bersisik yang hidup di darat maupun air.",icon:"🐢",color:"lime",items:[
-["🐢","سُلَحْفَاةٌ","sulahfaatun","Kura-kura","Sayuran","خُضْرَوَاتٌ"],["🦎","سِحْلِيَّةٌ","sihliyyatun","Kadal","Serangga","حَشَرَاتٌ"],["🐍","ثُعْبَانٌ","tsu'baanun","Ular","Tikus","فَأْرٌ"],["🦎","حِرْبَاءٌ","hirbaa'un","Bunglon","Serangga","حَشَرَاتٌ"],["🐊","تِمْسَاحٌ","timsaahun","Buaya","Ikan dan daging","سَمَكٌ وَلَحْمٌ"],
-["🐉","وَرَلٌ","waralun","Biawak","Telur dan hewan kecil","بَيْضٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"],
-["🐢","سُلَحْفَاةٌ بَحْرِيَّةٌ","sulahfaatun bahriyyatun","Penyu","Rumput laut","عُشْبٌ بَحْرِيٌّ"],
-["🐍","أَصَلَةٌ","ashalatun","Ular boa","Tikus","فَأْرٌ"],
-["🐍","كُوبْرَا","kuubraa","Ular kobra","Tikus","فَأْرٌ"],
-["🦎","إِغْوَانَا","ighwaanaa","Iguana","Daun dan buah","أَوْرَاقٌ وَفَاكِهَةٌ"],
-["🐢","سُلَحْفَاةٌ بَرِّيَّةٌ","sulahfaatun barriyyatun","Kura-kura darat","Sayuran","خُضْرَوَاتٌ"]]},
-{id:"aquatic",title:"Safari Dunia Air",subtitle:"حَيَوَانَاتٌ مَائِيَّةٌ",desc:"Bertemu penghuni sungai dan lautan yang luar biasa.",icon:"🐬",color:"ocean",items:[
-["🐬","دُلْفِينٌ","dulfii nun","Lumba-lumba","Ikan","سَمَكٌ"],["🦈","قِرْشٌ","qirsyun","Hiu","Ikan","سَمَكٌ"],["🐋","حُوتٌ","huutun","Paus","Plankton","عَوَالِقُ"],["🐙","أُخْطُبُوطٌ","ukhtubuutun","Gurita","Kepiting dan ikan","سَرَطَانٌ وَسَمَكٌ"],["🦀","سَرَطَانُ البَحْرِ","sarathaanul bahri","Kepiting","Ganggang","طُحْلُبٌ"],["🦑","حَبَّارٌ","habbaarun","Cumi-cumi","Ikan kecil","سَمَكٌ صَغِيرٌ"],["🐠","سَمَكَةٌ","samak atun","Ikan","Plankton","عَوَالِقُ"],["🦭","فُقْمَةٌ","fuqmatun","Anjing laut","Ikan","سَمَكٌ"],
-["🪼","قِنْدِيلُ البَحْرِ","qindiilul bahri","Ubur-ubur","Plankton","عَوَالِقُ"],
-["🦐","رُوبِيَانٌ","ruubiyaanun","Udang","Plankton dan alga","عَوَالِقُ وَطَحَالِبُ"],
-["🦞","كَرْكَندٌ","karkandun","Lobster","Kerang kecil","مَحَارٌ صَغِيرٌ"],
-["🦪","مَحَارَةٌ","mahaaratun","Kerang","Plankton","عَوَالِقُ"],
-["🐡","سَمَكُ النَّفَّاخَةِ","samakun-naffaakhati","Ikan buntal","Kerang dan alga","مَحَارٌ وَطَحَالِبُ"],
-["🦭","أَسَدُ البَحْرِ","asadul bahri","Singa laut","Ikan","سَمَكٌ"],
-["🐟","سَمَكُ المَهْرَجِ","samakul mahraji","Ikan badut","Plankton","عَوَالِقُ"],
-["🦑","نَاقَةُ البَحْرِ","naaqatul bahri","Nautilus","Hewan kecil","حَيَوَانَاتٌ صَغِيرَةٌ"],
-["🐚","نَجْمَةُ البَحْرِ","najmatul bahri","Bintang laut","Kerang dan moluska","مَحَارٌ وَرَخَوِيَّاتٌ"],
-["🐠","فَرَسُ البَحْرِ","farasul bahri","Kuda laut","Udang kecil","رُوبِيَانٌ صَغِيرٌ"],
-["🐬","دُلْفِينٌ","dulfii nun","Lumba-lumba","Ikan","سَمَكٌ"],
-["🦭","أَسَدُ البَحْرِ","asadul bahri","Singa laut (sea lion)","Ikan","سَمَكٌ"],
-["🦭","فُقْمَةٌ","fuqmatun","Anjing laut","Ikan","سَمَكٌ"],
-["🐧","بَطْرِيقُ هُمْبُولْدْت","bathriiqu humbuuldt","Penguin Humboldt","Ikan dan cumi-cumi","سَمَكٌ وَحَبَّارٌ"],
-["🦦","قُضَاعَةٌ","qudhaa'atun","Berang-berang (otter)","Ikan dan kepiting","سَمَكٌ وَسَرَطَانٌ"],
-["🦛","فَرَسُ النَّهْرِ","farasun-nahri","Kuda nil","Rumput","عُشْبٌ"],
-["🦫","كَابِيبَارَا","kaabiibaaraa","Kapibara","Rumput dan tumbuhan air","عُشْبٌ وَنَبَاتَاتٌ مَائِيَّةٌ"],
-["🐗","تَابِيرٌ آسِيَوِيٌّ","taabiirun aasiyawiyyun","Tapir Asia","Daun dan buah","أَوْرَاقٌ وَفَاكِهَةٌ"],
-["🐢","سُلَحْفَاةُ أَلْدَابْرَا العِمْلَاقَةُ","sulahfaatu aldaabraa al-imlaaqah","Kura-kura raksasa Aldabra","Rumput dan sayuran","عُشْبٌ وَخُضْرَوَاتٌ"],
-["🐢","سُلَحْفَاةٌ طَرِيَّةُ الدِّرْعِ","sulahfaatun thariiyyatud-dir'i","Labi-labi","Ikan kecil","سَمَكٌ صَغِيرٌ"],
-["🐟","أَرَابَيْمَا","araabaymaa","Ikan arapaima gigas","Ikan kecil dan hewan air","سَمَكٌ صَغِيرٌ"],
-["🐟","أَلِّيجَاتُور غَار","alliijaatur ghaar","Ikan aligator gar","Ikan","سَمَكٌ"],
-["🐟","بِيرَانَا","biiraanaa","Piranha","Ikan dan hewan air","سَمَكٌ وَحَيَوَانَاتٌ مَائِيَّةٌ"]]},
-{id:"insects",title:"Safari Serangga",subtitle:"الحَشَرَاتُ",desc:"Amati makhluk kecil yang punya peran penting di alam.",icon:"🦋",color:"flower",items:[
-["🦋","فَرَاشَةٌ","faraasyatun","Kupu-kupu","Nektar bunga","رَحِيقُ الأَزْهَارِ"],["🐝","نَحْلَةٌ","nahlatun","Lebah","Nektar bunga","رَحِيقُ الأَزْهَارِ"],["🐜","نَمْلَةٌ","namlatun","Semut","Sisa makanan","بَقَايَا الطَّعَامِ"],["🦗","جُنْدُبٌ","jundubun","Belalang","Daun","أَوْرَاقٌ"],["🐞","دُعْسُوقَةٌ","du'suuqatun","Kepik","Kutu daun","مَنُّ النَّبَاتِ"],["🪲","خُنْفُسَاءُ","khunfusaau","Kumbang","Tumbuhan","نَبَاتَاتٌ"],["🦟","بَعُوضَةٌ","ba'uudhatun","Nyamuk","Nektar (dewasa)","رَحِيقٌ"],
-["🕷️","عَنْكَبُوتٌ","'ankabuutun","Laba-laba","Serangga kecil","حَشَرَاتٌ صَغِيرَةٌ"],
-["🦂","عَقْرَبٌ","'aqrabun","Kalajengking","Serangga","حَشَرَاتٌ"],
-["🐛","يَرَقَةٌ","yaraq atun","Ulat","Daun","أَوْرَاقٌ"],
-["🐌","حَلَزُونٌ","halazuunun","Siput","Daun","أَوْرَاقٌ"],
-["🪰","ذُبَابَةٌ","dzubaabatun","Lalat","Sisa makanan","بَقَايَا الطَّعَامِ"],
-["🪳","صُرْصُورٌ","shursh uurun","Kecoa","Sisa makanan","بَقَايَا الطَّعَامِ"],
-["🪱","دُودَةٌ","duudatun","Cacing","Bahan organik","مَوَادُّ عُضْوِيَّةٌ"],
-["🪰","يَعْسُوبٌ","ya'suubun","Capung","Serangga kecil","حَشَرَاتٌ صَغِيرَةٌ"],
-["🪲","خُنْفُسَاءُ الرَّوْثِ","khunfusaa'ur rawtsi","Kumbang kotoran","Kotoran hewan","رَوْثُ الحَيَوَانَاتِ"]]},
-{id:"night",title:"Safari Malam",subtitle:"حَيَوَانَاتُ اللَّيْلِ",desc:"Temukan hewan yang aktif saat matahari terbenam.",icon:"🌙",color:"night",items:[
-["🦇","خُفَّاشٌ","khuffaasyun","Kelelawar","Serangga dan buah","حَشَرَاتٌ وَفَاكِهَةٌ"],["🦉","بُومَةٌ","buumatun","Burung hantu","Tikus","فَأْرٌ"],["🦔","قُنْفُذٌ","qunfudzun","Landak","Serangga","حَشَرَاتٌ"],["🦝","رَاكُونٌ","raakunun","Rakoon","Buah dan serangga","فَاكِهَةٌ وَحَشَرَاتٌ"],["🐺","ذِئْبٌ","dzi'bun","Serigala","Daging","لَحْمٌ"],["🦊","ثَعْلَبٌ","tsa'labun","Rubah","Tikus dan buah","فَأْرٌ وَفَاكِهَةٌ"],
-["🦡","غُرَيْرٌ","ghurayrun","Luak","Serangga dan buah","حَشَرَاتٌ وَفَاكِهَةٌ"],
-["🐾","وَبْرٌ","wabrun","Hyrax","Daun dan rumput","أَوْرَاقٌ وَعُشْبٌ"],
-["🦨","ظَرِبَانٌ","zharibaanun","Sigung","Serangga","حَشَرَاتٌ"],
-["🦇","خُفَّاشُ الفَوَاكِهِ","khuffaasyul fawaakihi","Kelelawar buah","Buah","فَاكِهَةٌ"],
-["🐈‍⬛","قَطٌّ بَرِّيٌّ","qattun barriyyun","Kucing liar","Daging","لَحْمٌ"],
-["🦉","بُومَةٌ ثَلْجِيَّةٌ","buumatun tsaljiyyatun","Burung hantu salju","Tikus","فَأْرٌ"],
-["🦝","كِنْكَاجُو","kinkaa juu","Kinkajou","Buah dan nektar","فَاكِهَةٌ وَرَحِيقٌ"]]}
-,
-{id:"primates",title:"Safari Pemanjat & Melata",subtitle:"الرُّئْسِيَّاتُ وَالحَيَوَانَاتُ المُتَسَلِّقَةُ",desc:"Temui primata, satwa pemanjat, dan reptil yang hidup di pepohonan maupun daratan.",icon:"🦧",color:"leaf",items:[["🦧","أُورَانْغُوتَانٌ كَالِيمَنْتَانِيٌّ","uuranghuutaanun kaalimantaaniyyun","Orangutan Kalimantan","Buah dan daun","فَاكِهَةٌ وَأَوْرَاقٌ"],
-["🦧","أُورَانْغُوتَانٌ سُومَطْرِيٌّ","uuranghuutaanun suumathriyyun","Orangutan Sumatra","Buah dan daun","فَاكِهَةٌ وَأَوْرَاقٌ"],
-["🐒","شِمْبَانْزِي","syimbaanzii","Simpanse","Buah dan daun","فَاكِهَةٌ وَأَوْرَاقٌ"],
-["🦍","غُورِيلَّا","ghoriillaa","Gorila","Daun dan buah","أَوْرَاقٌ وَفَاكِهَةٌ"],
-["🐒","قِرْدٌ أَنْفِيٌّ","qirdun anfiyyun","Bekantan","Daun dan buah","أَوْرَاقٌ وَفَاكِهَةٌ"],
-["🐒","جِبُونٌ جَاوِيٌّ","jibuunun jaawiyyun","Owa Jawa","Buah dan daun","فَاكِهَةٌ وَأَوْرَاقٌ"],
-["🐒","لَنْغُورٌ","langhuurun","Lutung","Daun dan buah","أَوْرَاقٌ وَفَاكِهَةٌ"],
-["🐒","سِيَامَانْغ","siyaamangh","Siamang","Buah dan daun","فَاكِهَةٌ وَأَوْرَاقٌ"],
-["🐒","مَانْدْرِيلٌ","mandriilun","Mandrill","Buah dan serangga","فَاكِهَةٌ وَحَشَرَاتٌ"],
-["🐒","قِرْدٌ يَابَانِيٌّ","qirdun yaabaaniyyun","Monyet Jepang (snow monkey)","Buah dan tumbuhan","فَاكِهَةٌ وَنَبَاتَاتٌ"],
-["🐒","لِيمُورٌ ذُو ذَيْلٍ مُخَطَّطٍ","liimuurun dzuu dzaylin mukhaththathin","Lemur ekor cincin","Buah dan daun","فَاكِهَةٌ وَأَوْرَاقٌ"],
-["🦝","بِنْتُورُونْغ","bintuurungh","Binturong","Buah","فَاكِهَةٌ"],
-["🐾","كُوسْكُوسٌ","kuuskusuun","Kuskus","Buah dan daun","فَاكِهَةٌ وَأَوْرَاقٌ"],
-["🦝","زَبَادٌ","zabaadun","Musang","Buah dan serangga","فَاكِهَةٌ وَحَشَرَاتٌ"],
-["🦎","كُومُودُو","kuumoodu","Komodo","Daging","لَحْمٌ"],
-["🦎","وَرَلٌ","waralun","Biawak","Telur dan hewan kecil","بَيْضٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"],
-["🦎","حِرْبَاءٌ","hirbaa'un","Bunglon","Serangga","حَشَرَاتٌ"],
-["🦎","إِغْوَانَا","ighwaanaa","Iguana","Daun dan buah","أَوْرَاقٌ وَفَاكِهَةٌ"]]},
+  {
+    "id": "predator",
+    "title": "Safari Predator",
+    "subtitle": "حَيَوَانَاتٌ مُفْتَرِسَةٌ",
+    "desc": "Kenali hewan-hewan pemangsa yang kuat dan menakjubkan.",
+    "icon": "🦁",
+    "color": "sunset",
+    "items": [
+      [
+        "🦁",
+        "أَسَدٌ",
+        "Asadun",
+        "Singa",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐯",
+        "نَمِرٌ",
+        "Namirun",
+        "Harimau",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐊",
+        "تِمْسَاحٌ",
+        "Timsāḥun",
+        "Buaya",
+        "Daging dan ikan",
+        "لَحْمٌ وَسَمَكٌ"
+      ],
+      [
+        "🐺",
+        "ذِئْبٌ",
+        "Dhi’bun",
+        "Serigala",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐆",
+        "فَهْدٌ",
+        "Fahdun",
+        "Citah",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐻",
+        "دُبٌّ",
+        "Dubbun",
+        "Beruang",
+        "Buah dan ikan",
+        "فَاكِهَةٌ وَسَمَكٌ"
+      ],
+      [
+        "🦊",
+        "ثَعْلَبٌ",
+        "Tha’labun",
+        "Rubah",
+        "Tikus dan buah",
+        "فَأْرٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🐍",
+        "أَفْعَى",
+        "Af’ā",
+        "Ular berbisa",
+        "Tikus",
+        "فَأْرٌ"
+      ],
+      [
+        "🦅",
+        "نَسْرٌ",
+        "Nasrun",
+        "Burung nasar",
+        "Bangkai hewan",
+        "جِيَفٌ"
+      ],
+      [
+        "🐕",
+        "ضَبُعٌ",
+        "Ḍabu’un",
+        "Hiena",
+        "Daging dan bangkai",
+        "لَحْمٌ وَجِيَفٌ"
+      ],
+      [
+        "🐆",
+        "نَمِرٌ مُرَقَّطٌ",
+        "Namirun muraqqaṭun",
+        "Macan tutul",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐕",
+        "اِبْنُ آوَى",
+        "Ibnu āwā",
+        "Jakhal",
+        "Hewan kecil dan buah",
+        "حَيَوَانَاتٌ صَغِيرَةٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🐕‍🦺",
+        "كَلْبٌ بَرِّيٌّ",
+        "Kalbun barriyyun",
+        "Anjing liar Afrika",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐆",
+        "نَمِرٌ ثَلْجِيٌّ",
+        "Namirun thaljiyyun",
+        "Macan tutul salju",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐈‍⬛",
+        "فَهْدٌ أَسْوَدُ",
+        "Fahdun aswadu",
+        "Macan kumbang hitam",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐈",
+        "أَسَدٌ جَبَلِيٌّ",
+        "Asadun jabaliyyun",
+        "Puma",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐈",
+        "وَشَقٌّ",
+        "Washaqqun",
+        "Lynx",
+        "Kelinci dan burung",
+        "أَرَانِبُ وَطُيُورٌ"
+      ],
+      [
+        "🐗",
+        "خِنْزِيرٌ بَرِّيٌّ",
+        "Khinzīrun barriyyun",
+        "Babi hutan",
+        "Akar dan buah",
+        "جُذُورٌ وَفَاكِهَةٌ"
+      ]
+    ]
+  },
+  {
+    "id": "mammal",
+    "title": "Safari Mamalia",
+    "subtitle": "الثَّدْيِيَّاتُ",
+    "desc": "Jelajahi mamalia besar dengan bentuk dan keunikan berbeda.",
+    "icon": "🐘",
+    "color": "leaf",
+    "items": [
+      [
+        "🐘",
+        "فِيلٌ",
+        "Fīlun",
+        "Gajah",
+        "Rumput dan buah",
+        "عُشْبٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🦒",
+        "زَرَافَةٌ",
+        "Zarāfatun",
+        "Jerapah",
+        "Daun",
+        "أَوْرَاقٌ"
+      ],
+      [
+        "🦓",
+        "حِمَارٌ وَحْشِيٌّ",
+        "Ḥimārun waḥshiyyun",
+        "Zebra",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🦛",
+        "فَرَسُ النَّهْرِ",
+        "Farasun-nahri",
+        "Kuda nil",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🦏",
+        "وَحِيدُ الْقَرْنِ",
+        "Waḥīdul-qarn",
+        "Badak",
+        "Rumput dan daun",
+        "عُشْبٌ وَأَوْرَاقٌ"
+      ],
+      [
+        "🐒",
+        "قِرْدٌ",
+        "Qirdun",
+        "Monyet",
+        "Pisang dan buah",
+        "مَوْزٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🦍",
+        "غُورِيلَّا",
+        "Ghūrīllā",
+        "Gorila",
+        "Daun dan buah",
+        "أَوْرَاقٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🦘",
+        "كَنْغَرٌ",
+        "Kangharun",
+        "Kanguru",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🐪",
+        "جَمَلٌ",
+        "Jamalun",
+        "Unta",
+        "Rumput dan daun",
+        "عُشْبٌ وَأَوْرَاقٌ"
+      ],
+      [
+        "🦌",
+        "غَزَالٌ",
+        "Ghazālun",
+        "Rusa",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🐎",
+        "حِصَانٌ",
+        "Ḥiṣānun",
+        "Kuda",
+        "Rumput dan jerami",
+        "عُشْبٌ وَتِبْنٌ"
+      ],
+      [
+        "🐄",
+        "بَقَرَةٌ",
+        "Baqaratun",
+        "Sapi",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🐐",
+        "مَاعِزٌ",
+        "Mā‘izun",
+        "Kambing",
+        "Daun dan rumput",
+        "أَوْرَاقٌ وَعُشْبٌ"
+      ],
+      [
+        "🐑",
+        "خَرُوفٌ",
+        "Kharūfun",
+        "Domba",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🫏",
+        "حِمَارٌ",
+        "Ḥimārun",
+        "Keledai",
+        "Rumput dan jerami",
+        "عُشْبٌ وَتِبْنٌ"
+      ],
+      [
+        "🐃",
+        "جَامُوسٌ",
+        "Jāmūsu",
+        "Kerbau",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🦬",
+        "بَيْسُونٌ",
+        "Baysūnun",
+        "Bison",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🫎",
+        "مُوسٌ",
+        "Mūsu",
+        "Moose",
+        "Daun dan ranting",
+        "أَوْرَاقٌ وَأَغْصَانٌ"
+      ],
+      [
+        "🦙",
+        "أَلْبَاكَا",
+        "Albākā",
+        "Alpaka",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🦙",
+        "لَامَا",
+        "Lāmā",
+        "Llama",
+        "Rumput",
+        "عُشْبٌ"
+      ],
+      [
+        "🐵",
+        "شِمْبَانْزِيٌّ",
+        "Shīmbānzīyyun",
+        "Simpanse",
+        "Buah dan daun",
+        "فَاكِهَةٌ وَأَوْرَاقٌ"
+      ],
+      [
+        "🦧",
+        "إِنْسَانُ الْغَابِ",
+        "Insānul-ghābi",
+        "Orangutan",
+        "Buah dan daun",
+        "فَاكِهَةٌ وَأَوْرَاقٌ"
+      ],
+      [
+        "🐒",
+        "رِبَاحٌ",
+        "Ribāḥun",
+        "Babun",
+        "Buah dan biji",
+        "فَاكِهَةٌ وَبُذُورٌ"
+      ],
+      [
+        "🦦",
+        "سُرِيكَاتٌ",
+        "Surīkātun",
+        "Surikat",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ],
+      [
+        "🦫",
+        "وَمْبَاتٌ",
+        "Wambātun",
+        "Wombat",
+        "Rumput dan akar",
+        "عُشْبٌ وَجُذُورٌ"
+      ]
+    ]
+  },
+  {
+    "id": "cute",
+    "title": "Safari Hewan Menggemaskan",
+    "subtitle": "حَيَوَانَاتٌ لَطِيفَةٌ",
+    "desc": "Temui hewan-hewan menggemaskan yang dikenal sebagai hewan peliharaan maupun satwa unik.",
+    "icon": "🐰",
+    "color": "pink",
+    "items": [
+      [
+        "🐰",
+        "أَرْنَبٌ",
+        "Arnabun",
+        "Kelinci",
+        "Wortel dan sayuran",
+        "جَزَرٌ وَخُضْرَوَاتٌ"
+      ],
+      [
+        "🐼",
+        "بَانْدَا",
+        "Bāndā",
+        "Panda",
+        "Bambu",
+        "خَيْزُرَانٌ"
+      ],
+      [
+        "🐨",
+        "كُوالَا",
+        "Kuwālā",
+        "Koala",
+        "Daun eukaliptus",
+        "أَوْرَاقُ الْكَالِبْتُوسِ"
+      ],
+      [
+        "🐱",
+        "قِطٌّ",
+        "Qiṭṭun",
+        "Kucing",
+        "Ikan dan makanan kucing",
+        "سَمَكٌ وَطَعَامُ الْقِطَطِ"
+      ],
+      [
+        "🐹",
+        "هَامْسْتَرٌ",
+        "Hāmistarun",
+        "Hamster",
+        "Biji-bijian",
+        "بُذُورٌ"
+      ],
+      [
+        "🦦",
+        "قُضَاعَةٌ",
+        "Quḍā‘atun",
+        "Berang-berang",
+        "Ikan",
+        "سَمَكٌ"
+      ],
+      [
+        "🦥",
+        "كَسْلَانٌ",
+        "Kaslānu",
+        "Kungkang",
+        "Daun",
+        "أَوْرَاقٌ"
+      ],
+      [
+        "🦔",
+        "قُنْفُذٌ",
+        "Qunfudhun",
+        "Landak",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ],
+      [
+        "🐿️",
+        "سِنْجَابٌ",
+        "Sinjābun",
+        "Tupai",
+        "Kacang dan biji",
+        "مُكَسَّرَاتٌ وَبُذُورٌ"
+      ],
+      [
+        "🐶",
+        "كَلْبٌ",
+        "Kalbun",
+        "Anjing",
+        "Daging dan makanan anjing",
+        "لَحْمٌ وَطَعَامُ الْكِلَابِ"
+      ],
+      [
+        "🐹",
+        "خِنْزِيرٌ غِينِيٌّ",
+        "Khinzīrun ghīniyyun",
+        "Marmut",
+        "Rumput dan sayuran",
+        "عُشْبٌ وَخُضْرَوَاتٌ"
+      ],
+      [
+        "🐭",
+        "فَأْرٌ",
+        "Fa’run",
+        "Tikus kecil",
+        "Biji-bijian",
+        "بُذُورٌ"
+      ],
+      [
+        "🐀",
+        "جُرَذٌ",
+        "Juradhun",
+        "Tikus besar",
+        "Biji-bijian dan sisa makanan",
+        "بُذُورٌ وَبَقَايَا الطَّعَامِ"
+      ],
+      [
+        "🐭",
+        "شِنْشِلَّا",
+        "Shīnshillā",
+        "Chinchilla",
+        "Jerami dan rumput kering",
+        "تِبْنٌ وَعُشْبٌ يَابِسٌ"
+      ],
+      [
+        "🦦",
+        "نِمْسٌ",
+        "Nimsun",
+        "Ferret",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐿️",
+        "سِنْجَابٌ طَائِرٌ",
+        "Sinjābun ṭā’irun",
+        "Tupai terbang",
+        "Buah dan biji",
+        "فَاكِهَةٌ وَبُذُورٌ"
+      ],
+      [
+        "🐕",
+        "كَلْبُ الْمَرْجِ",
+        "Kalbul-marji",
+        "Anjing padang rumput",
+        "Rumput dan akar",
+        "عُشْبٌ وَجُذُورٌ"
+      ]
+    ]
+  },
+  {
+    "id": "birds",
+    "title": "Safari Burung",
+    "subtitle": "الطُّيُورُ",
+    "desc": "Dengarkan kicauan dan kenali burung dari berbagai habitat.",
+    "icon": "🦜",
+    "color": "sky",
+    "items": [
+      [
+        "🦜",
+        "بَبَّغَاءٌ",
+        "Babbaghā’un",
+        "Burung beo",
+        "Buah dan biji",
+        "فَاكِهَةٌ وَبُذُورٌ"
+      ],
+      [
+        "🦚",
+        "طَاوُوسٌ",
+        "Ṭāwūsu",
+        "Merak",
+        "Biji-bijian",
+        "بُذُورٌ"
+      ],
+      [
+        "🦅",
+        "عُقَابٌ",
+        "‘Uqābun",
+        "Elang",
+        "Ikan dan daging",
+        "سَمَكٌ وَلَحْمٌ"
+      ],
+      [
+        "🦉",
+        "بُومَةٌ",
+        "Būmatun",
+        "Burung hantu",
+        "Tikus",
+        "فَأْرٌ"
+      ],
+      [
+        "🦩",
+        "نَحَامَةٌ",
+        "Naḥāmatun",
+        "Flamingo",
+        "Udang kecil",
+        "رُوبِيَانٌ صَغِيرٌ"
+      ],
+      [
+        "🦆",
+        "بَطَّةٌ",
+        "Baṭṭatun",
+        "Bebek",
+        "Biji-bijian",
+        "بُذُورٌ"
+      ],
+      [
+        "🐧",
+        "بَطْرِيقٌ",
+        "Baṭrīqun",
+        "Penguin",
+        "Ikan",
+        "سَمَكٌ"
+      ],
+      [
+        "🦢",
+        "بَجَعَةٌ",
+        "Baja‘atun",
+        "Angsa",
+        "Tumbuhan air",
+        "نَبَاتَاتٌ مَائِيَّةٌ"
+      ],
+      [
+        "🐓",
+        "دِيكٌ",
+        "Dīkun",
+        "Ayam jantan",
+        "Biji-bijian",
+        "بُذُورٌ"
+      ],
+      [
+        "🕊️",
+        "حَمَامَةٌ",
+        "Ḥamāmatun",
+        "Merpati",
+        "Biji-bijian",
+        "بُذُورٌ"
+      ],
+      [
+        "🦤",
+        "نَعَامَةٌ",
+        "Na‘āmatun",
+        "Burung unta",
+        "Daun dan biji",
+        "أَوْرَاقٌ وَبُذُورٌ"
+      ],
+      [
+        "🐦",
+        "عُصْفُورٌ",
+        "‘Uṣfūrun",
+        "Burung pipit",
+        "Biji-bijian",
+        "بُذُورٌ"
+      ],
+      [
+        "🐦‍⬛",
+        "غُرَابٌ",
+        "Ghurābun",
+        "Gagak",
+        "Biji dan hewan kecil",
+        "بُذُورٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🦅",
+        "صَقْرٌ",
+        "Ṣaqrun",
+        "Burung alap-alap",
+        "Hewan kecil",
+        "حَيَوَانَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🐦",
+        "لَقْلَقٌ",
+        "Laqlaqun",
+        "Bangau",
+        "Ikan dan katak",
+        "سَمَكٌ وَضَفَادِعُ"
+      ],
+      [
+        "🦃",
+        "دِيكٌ رُومِيٌّ",
+        "Dīkun rūmiyyun",
+        "Kalkun",
+        "Biji-bijian",
+        "بُذُورٌ"
+      ],
+      [
+        "🐦",
+        "نَوْرَسٌ",
+        "Nawrasun",
+        "Camar",
+        "Ikan",
+        "سَمَكٌ"
+      ],
+      [
+        "🐦",
+        "نَقَّارُ الْخَشَبِ",
+        "Naqqārul-khashabi",
+        "Burung pelatuk",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ],
+      [
+        "🐦",
+        "مَالِكُ الْحَزِينِ",
+        "Mālikul-ḥazīni",
+        "Kuntul",
+        "Ikan dan katak",
+        "سَمَكٌ وَضَفَادِعُ"
+      ],
+      [
+        "🐦",
+        "كُرْكِيٌّ",
+        "Kurkīyyun",
+        "Burung jenjang",
+        "Biji dan tumbuhan air",
+        "بُذُورٌ وَنَبَاتَاتٌ مَائِيَّةٌ"
+      ]
+    ]
+  },
+  {
+    "id": "reptile",
+    "title": "Safari Reptil",
+    "subtitle": "الزَّوَاحِفُ",
+    "desc": "Kenali reptil bersisik yang hidup di darat maupun air.",
+    "icon": "🐢",
+    "color": "lime",
+    "items": [
+      [
+        "🐢",
+        "سُلَحْفَاةٌ",
+        "Sulḥafātun",
+        "Kura-kura",
+        "Sayuran",
+        "خُضْرَوَاتٌ"
+      ],
+      [
+        "🦎",
+        "سِحْلِيَّةٌ",
+        "Siḥliyyatun",
+        "Kadal",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ],
+      [
+        "🐍",
+        "ثُعْبَانٌ",
+        "Thu‘bānun",
+        "Ular",
+        "Tikus",
+        "فَأْرٌ"
+      ],
+      [
+        "🦎",
+        "حِرْبَاءٌ",
+        "Ḥirbā’un",
+        "Bunglon",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ],
+      [
+        "🐊",
+        "تِمْسَاحٌ",
+        "Timsāḥun",
+        "Buaya",
+        "Ikan dan daging",
+        "سَمَكٌ وَلَحْمٌ"
+      ],
+      [
+        "🦎",
+        "تِنِّينُ كُومُودُو",
+        "Tinnīnu Kōmōdō",
+        "Komodo",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🐊",
+        "قَاطُورٌ",
+        "Qāṭūrun",
+        "Aligator",
+        "Ikan dan hewan kecil",
+        "سَمَكٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🐍",
+        "أَصَلَةٌ",
+        "Aṣalatun",
+        "Ular piton",
+        "Mamalia kecil",
+        "ثَدْيِيَّاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🐍",
+        "كُوبْرَا",
+        "Kūbrā",
+        "Ular kobra",
+        "Tikus",
+        "فَأْرٌ"
+      ],
+      [
+        "🦎",
+        "وَزَغٌ",
+        "Wazaghun",
+        "Cicak",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ],
+      [
+        "🦎",
+        "إِغْوَانَةٌ",
+        "Ighwānatun",
+        "Iguana",
+        "Daun dan buah",
+        "أَوْرَاقٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🐢",
+        "سُلَحْفَاةٌ بَحْرِيَّةٌ",
+        "Sulḥafātun baḥriyyatun",
+        "Penyu",
+        "Rumput laut dan ubur-ubur",
+        "أَعْشَابٌ بَحْرِيَّةٌ وَقِنْدِيلُ الْبَحْرِ"
+      ],
+      [
+        "🐢",
+        "سُلَحْفَاةٌ بَرِّيَّةٌ",
+        "Sulḥafātun barriyyatun",
+        "Kura-kura darat",
+        "Daun dan sayuran",
+        "أَوْرَاقٌ وَخُضْرَوَاتٌ"
+      ],
+      [
+        "🦎",
+        "وَرَلٌ",
+        "Waralun",
+        "Biawak",
+        "Serangga dan hewan kecil",
+        "حَشَرَاتٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🦎",
+        "سِقَنْقُورٌ",
+        "Siqanqūrun",
+        "Kadal skink",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ]
+    ]
+  },
+  {
+    "id": "aquatic",
+    "title": "Safari Dunia Air",
+    "subtitle": "حَيَوَانَاتٌ مَائِيَّةٌ",
+    "desc": "Bertemu penghuni sungai dan lautan yang luar biasa.",
+    "icon": "🐬",
+    "color": "ocean",
+    "items": [
+      [
+        "🐬",
+        "دُلْفِينٌ",
+        "Dulfīnun",
+        "Lumba-lumba",
+        "Ikan",
+        "سَمَكٌ"
+      ],
+      [
+        "🦈",
+        "قِرْشٌ",
+        "Qirshun",
+        "Hiu",
+        "Ikan dan hewan laut",
+        "سَمَكٌ وَحَيَوَانَاتٌ بَحْرِيَّةٌ"
+      ],
+      [
+        "🐋",
+        "حُوتٌ",
+        "Ḥūtun",
+        "Paus",
+        "Plankton",
+        "عَوَالِقُ"
+      ],
+      [
+        "🐙",
+        "أُخْطُبُوطٌ",
+        "Ukhtubūṭun",
+        "Gurita",
+        "Kepiting dan ikan",
+        "سَرَطَانٌ وَسَمَكٌ"
+      ],
+      [
+        "🦀",
+        "سَرَطَانُ الْبَحْرِ",
+        "Saraṭānul-baḥri",
+        "Kepiting",
+        "Ganggang dan hewan kecil",
+        "طُحْلُبٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🦑",
+        "حَبَّارٌ",
+        "Ḥabbārun",
+        "Cumi-cumi",
+        "Ikan kecil",
+        "سَمَكٌ صَغِيرٌ"
+      ],
+      [
+        "🐠",
+        "سَمَكَةٌ",
+        "Samakatun",
+        "Ikan",
+        "Plankton",
+        "عَوَالِقُ"
+      ],
+      [
+        "🦭",
+        "فُقْمَةٌ",
+        "Fuqmatun",
+        "Anjing laut",
+        "Ikan",
+        "سَمَكٌ"
+      ],
+      [
+        "🪼",
+        "قِنْدِيلُ الْبَحْرِ",
+        "Qindīlul-baḥri",
+        "Ubur-ubur",
+        "Plankton",
+        "عَوَالِقُ"
+      ],
+      [
+        "🐴",
+        "حِصَانُ الْبَحْرِ",
+        "Ḥiṣānul-baḥri",
+        "Kuda laut",
+        "Udang kecil",
+        "رُوبِيَانٌ صَغِيرٌ"
+      ],
+      [
+        "⭐",
+        "نَجْمَةُ الْبَحْرِ",
+        "Najmatul-baḥri",
+        "Bintang laut",
+        "Kerang kecil",
+        "مَحَارٌ صَغِيرٌ"
+      ],
+      [
+        "🦐",
+        "رُوبِيَانٌ",
+        "Rūbiyānun",
+        "Udang",
+        "Plankton dan sisa organik",
+        "عَوَالِقُ وَبَقَايَا عُضْوِيَّةٌ"
+      ],
+      [
+        "🦞",
+        "كَرَكَنْدٌ",
+        "Karakandun",
+        "Lobster",
+        "Kerang dan ikan kecil",
+        "مَحَارٌ وَسَمَكٌ صَغِيرٌ"
+      ],
+      [
+        "🦪",
+        "مَحَارٌ",
+        "Maḥārun",
+        "Tiram",
+        "Plankton",
+        "عَوَالِقُ"
+      ],
+      [
+        "🐍",
+        "ثُعْبَانُ الْبَحْرِ",
+        "Thu‘bānul-baḥri",
+        "Belut laut",
+        "Ikan kecil",
+        "سَمَكٌ صَغِيرٌ"
+      ],
+      [
+        "🐟",
+        "سَلْمُونٌ",
+        "Salmūnun",
+        "Ikan salmon",
+        "Udang dan ikan kecil",
+        "رُوبِيَانٌ وَسَمَكٌ صَغِيرٌ"
+      ],
+      [
+        "🐟",
+        "سَمَكُ السَّيْفِ",
+        "Samakus-saifi",
+        "Ikan todak",
+        "Ikan dan cumi-cumi",
+        "سَمَكٌ وَحَبَّارٌ"
+      ],
+      [
+        "🦈",
+        "سَمَكُ الشَّفَنِينِ",
+        "Samakush-shafanīni",
+        "Ikan pari",
+        "Kerang dan udang",
+        "مَحَارٌ وَرُوبِيَانٌ"
+      ],
+      [
+        "🦭",
+        "أَسَدُ الْبَحْرِ",
+        "Asadul-baḥri",
+        "Singa laut",
+        "Ikan dan cumi-cumi",
+        "سَمَكٌ وَحَبَّارٌ"
+      ],
+      [
+        "🦛",
+        "خَرُوفُ الْبَحْرِ",
+        "Kharūful-baḥri",
+        "Duyung (manatee)",
+        "Tumbuhan air",
+        "نَبَاتَاتٌ مَائِيَّةٌ"
+      ]
+    ]
+  },
+  {
+    "id": "insects",
+    "title": "Safari Serangga",
+    "subtitle": "الْحَشَرَاتُ",
+    "desc": "Amati makhluk kecil yang punya peran penting di alam.",
+    "icon": "🦋",
+    "color": "flower",
+    "items": [
+      [
+        "🦋",
+        "فَرَاشَةٌ",
+        "Farāshatun",
+        "Kupu-kupu",
+        "Nektar bunga",
+        "رَحِيقُ الْأَزْهَارِ"
+      ],
+      [
+        "🐝",
+        "نَحْلَةٌ",
+        "Naḥlatun",
+        "Lebah",
+        "Nektar bunga",
+        "رَحِيقُ الْأَزْهَارِ"
+      ],
+      [
+        "🐜",
+        "نَمْلَةٌ",
+        "Namlatun",
+        "Semut",
+        "Sisa makanan dan biji",
+        "بَقَايَا الطَّعَامِ وَبُذُورٌ"
+      ],
+      [
+        "🦗",
+        "جُنْدُبٌ",
+        "Jundubun",
+        "Belalang",
+        "Daun",
+        "أَوْرَاقٌ"
+      ],
+      [
+        "🐞",
+        "دُعْسُوقَةٌ",
+        "Du‘sūqatun",
+        "Kepik",
+        "Kutu daun",
+        "مَنُّ النَّبَاتِ"
+      ],
+      [
+        "🪲",
+        "خُنْفُسَاءُ",
+        "Khunfusā’u",
+        "Kumbang",
+        "Tumbuhan dan bahan organik",
+        "نَبَاتَاتٌ وَمَوَادُّ عُضْوِيَّةٌ"
+      ],
+      [
+        "🦟",
+        "بَعُوضَةٌ",
+        "Ba‘ūḍatun",
+        "Nyamuk",
+        "Nektar (dewasa)",
+        "رَحِيقٌ"
+      ],
+      [
+        "🪰",
+        "ذُبَابَةٌ",
+        "Dhubābatun",
+        "Lalat",
+        "Sari buah dan sisa organik",
+        "عَصِيرُ الْفَوَاكِهِ وَبَقَايَا عُضْوِيَّةٌ"
+      ],
+      [
+        "🪳",
+        "صُرْصُورٌ",
+        "Ṣurṣūrun",
+        "Kecoak",
+        "Sisa makanan",
+        "بَقَايَا الطَّعَامِ"
+      ],
+      [
+        "🪰",
+        "يَعْسُوبٌ",
+        "Ya‘sūbun",
+        "Capung",
+        "Serangga kecil",
+        "حَشَرَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🐜",
+        "أَرَضَةٌ",
+        "Araḍatun",
+        "Rayap",
+        "Kayu dan selulosa",
+        "خَشَبٌ وَسِيلُولُوزٌ"
+      ],
+      [
+        "✨",
+        "يَرَاعَةٌ",
+        "Yarā‘atun",
+        "Kunang-kunang",
+        "Siput kecil dan cacing",
+        "حَلَزُونَاتٌ صَغِيرَةٌ وَدِيدَانٌ"
+      ],
+      [
+        "🐝",
+        "دَبُّورٌ",
+        "Dabbūrun",
+        "Tawon",
+        "Nektar dan serangga kecil",
+        "رَحِيقٌ وَحَشَرَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🪰",
+        "زِيزٌ",
+        "Zīzun",
+        "Tonggeret",
+        "Cairan tumbuhan",
+        "عُصَارَةُ النَّبَاتَاتِ"
+      ],
+      [
+        "🦗",
+        "صَرَّارٌ",
+        "Ṣarrārun",
+        "Jangkrik",
+        "Daun dan biji",
+        "أَوْرَاقٌ وَبُذُورٌ"
+      ],
+      [
+        "🐛",
+        "يَرَقَةٌ",
+        "Yaraqatun",
+        "Ulat",
+        "Daun",
+        "أَوْرَاقٌ"
+      ],
+      [
+        "🐛",
+        "دُودَةُ الْقَزِّ",
+        "Dūdatul-qazzi",
+        "Ulat sutra",
+        "Daun murbei",
+        "أَوْرَاقُ التُّوتِ"
+      ],
+      [
+        "🦗",
+        "فَرَسُ النَّبِيِّ",
+        "Farasun-nabiyyi",
+        "Belalang sembah",
+        "Serangga kecil",
+        "حَشَرَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🦟",
+        "بُرْغُوثٌ",
+        "Burghūthun",
+        "Kutu loncat",
+        "Darah hewan",
+        "دَمُ الْحَيَوَانَاتِ"
+      ],
+      [
+        "🦗",
+        "جَرَادَةٌ",
+        "Jarādatun",
+        "Belalang juta",
+        "Daun dan tanaman",
+        "أَوْرَاقٌ وَنَبَاتَاتٌ"
+      ]
+    ]
+  },
+  {
+    "id": "night",
+    "title": "Safari Malam",
+    "subtitle": "حَيَوَانَاتُ اللَّيْلِ",
+    "desc": "Temukan hewan yang aktif saat matahari terbenam.",
+    "icon": "🌙",
+    "color": "night",
+    "items": [
+      [
+        "🦇",
+        "خُفَّاشٌ",
+        "Khuffāshun",
+        "Kelelawar",
+        "Serangga dan buah",
+        "حَشَرَاتٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🦉",
+        "بُومَةٌ",
+        "Būmatun",
+        "Burung hantu",
+        "Tikus",
+        "فَأْرٌ"
+      ],
+      [
+        "🦔",
+        "قُنْفُذٌ",
+        "Qunfudhun",
+        "Landak",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ],
+      [
+        "🦝",
+        "رَاكُونٌ",
+        "Rākūnun",
+        "Rakuna",
+        "Buah dan serangga",
+        "فَاكِهَةٌ وَحَشَرَاتٌ"
+      ],
+      [
+        "🐺",
+        "ذِئْبٌ",
+        "Dhi’bun",
+        "Serigala",
+        "Daging",
+        "لَحْمٌ"
+      ],
+      [
+        "🦊",
+        "ثَعْلَبٌ",
+        "Tha‘labun",
+        "Rubah",
+        "Tikus dan buah",
+        "فَأْرٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🐾",
+        "زَبَادٌ",
+        "Zabādun",
+        "Musang luwak",
+        "Buah dan serangga",
+        "فَاكِهَةٌ وَحَشَرَاتٌ"
+      ],
+      [
+        "🦔",
+        "نِيصٌ",
+        "Nīṣun",
+        "Landak raya",
+        "Akar dan buah",
+        "جُذُورٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🦡",
+        "غُرَيْرٌ",
+        "Ghurayrun",
+        "Luak",
+        "Serangga dan hewan kecil",
+        "حَشَرَاتٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🦊",
+        "ثَعْلَبُ الصَّحْرَاءِ",
+        "Tha‘labuṣ-ṣaḥrā’i",
+        "Rubah fennec",
+        "Serangga dan hewan kecil",
+        "حَشَرَاتٌ وَحَيَوَانَاتٌ صَغِيرَةٌ"
+      ],
+      [
+        "🐒",
+        "تَرْسِيَرٌ",
+        "Tarsīrun",
+        "Tarsius",
+        "Serangga",
+        "حَشَرَاتٌ"
+      ],
+      [
+        "🐾",
+        "آكِلُ النَّمْلِ الْحَرْشَفِيُّ",
+        "Ākilun-namlil-ḥarshafiyyu",
+        "Trenggiling",
+        "Semut dan rayap",
+        "نَمْلٌ وَأَرَضَةٌ"
+      ],
+      [
+        "🐾",
+        "أَبُو فُصَيْصَةٍ",
+        "Abū Fuṣayṣatin",
+        "Oposum",
+        "Buah dan serangga",
+        "فَاكِهَةٌ وَحَشَرَاتٌ"
+      ],
+      [
+        "🐒",
+        "آي آي",
+        "Āy Āy",
+        "Aye-aye",
+        "Larva dan buah",
+        "يَرَقَاتٌ وَفَاكِهَةٌ"
+      ],
+      [
+        "🪽",
+        "سَبَدٌ",
+        "Sabadun",
+        "Burung cabak",
+        "Serangga malam",
+        "حَشَرَاتٌ لَيْلِيَّةٌ"
+      ]
+    ]
+  }
 ];
+
 const FACILITIES = [
 ["🎟️","شُبَّاكُ التَّذَاكِرِ","syubbaakut-tadzaakiri","Loket tiket"],["🚪","بَوَّابَةٌ","bawwaabatun","Gerbang"],["🗺️","خَرِيطَةٌ","khariithatun","Peta"],["🧑‍🏫","مُرْشِدٌ","mursyidun","Pemandu"],["🚙","سَيَّارَةٌ","sayyaaratun","Mobil"],["🚌","حَافِلَةٌ","haafilatun","Bus"],["🚂","قِطَارٌ","qithaarun","Kereta"],["🍽️","مَطْعَمٌ","math'amun","Restoran"],["🚻","مِرْحَاضٌ","mirhaadhun","Toilet"],["🛍️","مَتْجَرُ الهَدَايَا","matjarul hadaayaa","Toko suvenir"],["🅿️","مَوْقِفُ السَّيَّارَاتِ","mawqifus-sayyaaraati","Tempat parkir"],["🏥","عِيَادَةٌ","iyaadatun","Klinik"],["🚰","مَاءٌ","maa'un","Air"],["📸","كَامِيرَا","kaamiiraa","Kamera"],["🧺","سَلَّةٌ","sallatun","Keranjang"],["🧭","بُوصَلَةٌ","buushalatun","Kompas"]
 ];
