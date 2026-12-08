@@ -5,7 +5,7 @@ Website pembelajaran mufrodat Bahasa Arab bertema petualangan taman safari. Dibu
 ## Fitur
 - Reservasi pengunjung: nama, kelas, dan kendaraan.
 - Tiket digital dengan kode unik.
-- 8 zona pembelajaran: predator, mamalia, hewan lucu, burung, reptil, hewan air, serangga, dan hewan malam.
+- 9 zona pembelajaran: predator, mamalia, hewan lucu, burung, reptil, hewan air, serangga, hewan malam, serta pemanjat & melata.
 - Kartu mufrodat dengan tulisan Arab berharakat, transliterasi, arti, dan makanan hewan.
 - Pengucapan Arab melalui Speech Synthesis browser (jika suara Arab tersedia di perangkat).
 - Efek suara sederhana berbasis Web Audio untuk interaksi hewan.
@@ -40,3 +40,6 @@ File `vercel.json` sudah disertakan.
 
 ## Penyimpanan dan privasi
 Data reservasi disimpan di `localStorage` browser masing-masing. Belum ada akun online, sinkronisasi lintas perangkat, atau dashboard guru/server database.
+
+## Pembaruan koleksi satwa
+Koleksi diperluas dengan satwa yang diminta: singa Afrika/putih, harimau Sumatra/Benggala/putih, macan tutul Jawa, macan dahan, puma, beruang madu, buaya muara, senyulong, sanca, kobra, satwa endemik Indonesia, burung, satwa air, primata, komodo, dan lainnya.
