@@ -39,7 +39,8 @@ File `vercel.json` sudah disertakan.
 ## Catatan audio
 - Tombol 🔊 memakai fitur text-to-speech browser untuk pengucapan bahasa Arab. Hasil suara bergantung pada ketersediaan voice Arab di perangkat.
 - Tombol 🐾 memainkan efek nada sederhana yang dibuat secara lokal melalui Web Audio; ini bukan rekaman suara asli hewan.
-- Tombol Tes Suara memainkan nada singkat untuk memeriksa audio perangkat.
+- Tombol 🎵 Musik menyalakan atau mematikan musik latar.
+- Halaman Lagu Safari memutar melodi karaoke (instrumen, tanpa vokal). Lirik dan nada ada di `lagu.js`.
 
 ## Penyimpanan dan privasi
 Data reservasi disimpan di `localStorage` browser masing-masing. Belum ada akun online, sinkronisasi lintas perangkat, atau dashboard guru/server database.

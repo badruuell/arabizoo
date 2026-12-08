@@ -1,9 +1,9 @@
 const $ = s => document.querySelector(s);
-const screens = ["home","reservation","ticket","map","learning","quizHub","quiz","results","how"];
+const screens = ["home","reservation","ticket","map","learning","quizHub","quiz","results","how","song"];
 let player = JSON.parse(localStorage.getItem("safariPlayer") || "null");
 let completed = JSON.parse(localStorage.getItem("safariCompleted") || "[]");
 let activeZone = null, quizZoneId = null, quizQuestions = [], qIndex = 0, score = 0, correct = 0, wrong = 0, answered = false, audioCtx = null;
-function show(id){screens.forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
+function show(id){if(id!=="song"&&typeof lagu!=="undefined"&&lagu&&lagu.mode==="karaoke")stopLagu();screens.forEach(s=>$("#"+s).classList.toggle("hidden",s!==id));window.scrollTo({top:0,behavior:"smooth"});}
 function goHome(){show("home");}
 function showReservation(){show("reservation");}
 function showHow(){show("how");}
@@ -26,6 +26,4 @@ function chooseAnswer(btn,value){if(answered)return;answered=true;const q=quizQu
 function nextQuestion(){qIndex++;if(qIndex>=quizQuestions.length){finishQuiz();return;}renderQuestion();}
 function finishQuiz(){const total=quizQuestions.length,percent=Math.round(correct/total*100);if(quizZoneId&&!completed.includes(quizZoneId)){completed.push(quizZoneId);localStorage.setItem("safariCompleted",JSON.stringify(completed));}$("#finalScore").textContent=percent;$("#correctCount").textContent=correct;$("#wrongCount").textContent=wrong;$("#starCount").textContent=Math.round(correct/total*5);$("#resultGreeting").textContent=`Kerja bagus, ${player?.name||"Penjelajah"}!`;let title,msg;if(percent>=90){title="🏆 Ahli Bahasa Safari";msg="Luar biasa! Penguasaan mufrodatmu sangat hebat.";}else if(percent>=75){title="🥇 Penjelajah Hebat";msg="Bagus sekali! Terus tingkatkan kosakata bahasa Arabmu.";}else if(percent>=60){title="🥈 Penjelajah Muda";msg="Kamu sudah berada di jalur yang tepat. Ayo berlatih lagi.";}else{title="🌱 Penjelajah Pemula";msg="Jangan menyerah! Pelajari kembali kartu kosakata dan coba lagi.";}$("#resultTitle").textContent=title;$("#resultMessage").textContent=msg;$("#quizBar").style.width="100%";show("results");}
 function showResults(){if(!player){showReservation();return;}$("#finalScore").textContent="—";$("#correctCount").textContent="—";$("#wrongCount").textContent="—";$("#starCount").textContent=completed.length;$("#resultGreeting").textContent=`Terus semangat, ${player.name}!`;$("#resultTitle").textContent="Catatan Petualangan";$("#resultMessage").textContent=`Kamu sudah menyelesaikan ${completed.length} dari 8 zona safari. Selesaikan kuis untuk mendapatkan skor.`;show("results");}
-function toggleMusic(){try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.setValueAtTime(660,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(880,audioCtx.currentTime+.18);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.24);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.25);}catch(e){alert("Audio belum didukung browser ini.");}}
-$("#musicBtn").addEventListener("click",toggleMusic);
 show("home");
